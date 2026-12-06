@@ -13,4 +13,8 @@ createWebSocketServer(server);
 
 ensureBucketCors().catch(console.error);
 
+startClaimTimeoutScheduler(30);
 
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Dear Stranger server is running on port ${PORT}`);
+});

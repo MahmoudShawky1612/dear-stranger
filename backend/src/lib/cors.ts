@@ -3,10 +3,20 @@ const localhostOrigins = [
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
 
-const extraOrigins = () =>
-  [process.env["FRONTEND_ORIGIN"], process.env["RENDER_EXTERNAL_URL"]]
+const extraOrigins = () => {
+  const fromList = (process.env["CORS_ORIGINS"] ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  return [
+    ...fromList,
+    process.env["FRONTEND_ORIGIN"],
+    process.env["RENDER_EXTERNAL_URL"],
+  ]
     .filter((value): value is string => Boolean(value))
     .map((value) => value.replace(/\/$/, ""));
+};
 
 export const isAllowedOrigin = (origin: string | undefined): boolean => {
   if (!origin) return true;
