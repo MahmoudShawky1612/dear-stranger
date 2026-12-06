@@ -33,6 +33,8 @@ export const sanitizeLetterWithGuardian = (
     isSafe: true,
     sanitizedMessage: sanitized,
     piiDetected,
-    notes: piiDetected ? "Personal contact information was masked for stranger privacy." : undefined,
+    ...(piiDetected
+      ? { notes: "Personal contact information was masked for stranger privacy." }
+      : {}),
   };
 };
